@@ -271,7 +271,7 @@ const contenido = [
   h3("3.6 Repositorio en GitHub y GitHub Pages"),
   p("La publicación se configuró con los siguientes pasos y parámetros:"),
   numbered("Crear un repositorio público en GitHub llamado **cafetech-pwa**."),
-  numbered("Subir el proyecto: git remote add origin https://github.com/<usuario>/cafetech-pwa.git y git push -u origin main."),
+  numbered(`Subir el proyecto: git remote add origin ${URL_REPO ? URL_REPO + ".git" : "https://github.com/<usuario>/cafetech-pwa.git"} y git push -u origin main.`),
   numbered("En el repositorio: **Settings → Pages → Build and deployment → Source: GitHub Actions**."),
   numbered("Activar **Enforce HTTPS** (activado por defecto en dominios github.io)."),
   numbered("Cada push a main ejecuta el flujo .github/workflows/pages.yml y publica la carpeta app/."),
@@ -411,7 +411,12 @@ const doc = new Document({
 });
 
 Packer.toBuffer(doc).then((buf) => {
-  const out = path.join(DOCS, "CafeTech_Caso_de_Estudio_PWA.docx");
-  fs.writeFileSync(out, buf);
+  let out = path.join(DOCS, "CafeTech_Caso_de_Estudio_PWA.docx");
+  try { fs.writeFileSync(out, buf); }
+  catch (e) { // abierto en Word: se guarda con otro nombre
+    if (e.code !== "EBUSY") throw e;
+    out = path.join(DOCS, "CafeTech_Caso_de_Estudio_PWA_FINAL.docx");
+    fs.writeFileSync(out, buf);
+  }
   console.log("Documento generado:", out, URL_APP ? "(con URL)" : "(URL pendiente)");
 });

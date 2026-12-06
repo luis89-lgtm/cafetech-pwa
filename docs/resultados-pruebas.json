@@ -1,6 +1,6 @@
 {
-  "url": "http://localhost:58630/",
-  "date": "2026-12-06T01:53:11.233Z",
+  "url": "https://luis89-lgtm.github.io/cafetech-pwa/",
+  "date": "2026-12-06T02:21:14.815Z",
   "browser": "Chrome/158.0.8127.108",
   "total": 22,
   "passed": 22,
@@ -10,9 +10,9 @@
       "name": "Carga inicial de la aplicación",
       "type": "Funcional",
       "expected": "Título correcto y carga < 3 s",
-      "obtained": "Título \"CafeTech · Pide tu café sin filas\", cargó en 544 ms",
+      "obtained": "Título \"CafeTech · Pide tu café sin filas\", cargó en 888 ms",
       "status": "Aprobada",
-      "ms": 619
+      "ms": 903
     },
     {
       "id": "PWA-01",
@@ -21,7 +21,7 @@
       "expected": "name, short_name, start_url, display=standalone e íconos 192/512",
       "obtained": "Manifest sin errores; display=standalone; íconos 192x192, 512x512, 512x512",
       "status": "Aprobada",
-      "ms": 3
+      "ms": 4
     },
     {
       "id": "PWA-02",
@@ -30,7 +30,7 @@
       "expected": "SW registrado y en estado activated",
       "obtained": "Service Worker en estado activated",
       "status": "Aprobada",
-      "ms": 29
+      "ms": 3
     },
     {
       "id": "PWA-03",
@@ -39,7 +39,7 @@
       "expected": "10 recursos en la caché cafetech-v1.0.0",
       "obtained": "Caché \"cafetech-v1.0.0\" con 10 recursos",
       "status": "Aprobada",
-      "ms": 512
+      "ms": 515
     },
     {
       "id": "PWA-04",
@@ -48,7 +48,7 @@
       "expected": "Sin errores de instalabilidad",
       "obtained": "0 errores: la aplicación es instalable",
       "status": "Aprobada",
-      "ms": 44
+      "ms": 385
     },
     {
       "id": "PF-02",
@@ -57,7 +57,7 @@
       "expected": "Cada pestaña muestra su vista",
       "obtained": "Inicio, Menú, Carrito y Pedidos navegan correctamente",
       "status": "Aprobada",
-      "ms": 431
+      "ms": 344
     },
     {
       "id": "PF-03",
@@ -66,7 +66,7 @@
       "expected": "16 productos en la categoría Todos",
       "obtained": "16 productos mostrados",
       "status": "Aprobada",
-      "ms": 57
+      "ms": 69
     },
     {
       "id": "PF-04",
@@ -75,7 +75,7 @@
       "expected": "Categoría Fríos muestra 4 productos",
       "obtained": "Fríos → 4 productos",
       "status": "Aprobada",
-      "ms": 102
+      "ms": 120
     },
     {
       "id": "PF-05",
@@ -84,7 +84,7 @@
       "expected": "\"latte\" devuelve 3 coincidencias",
       "obtained": "Latte, Mocha, Latte helado",
       "status": "Aprobada",
-      "ms": 112
+      "ms": 121
     },
     {
       "id": "PF-06",
@@ -93,7 +93,7 @@
       "expected": "Mensaje de \"sin coincidencias\" visible",
       "obtained": "Se muestra el mensaje de lista vacía",
       "status": "Aprobada",
-      "ms": 76
+      "ms": 97
     },
     {
       "id": "PF-07",
@@ -102,7 +102,7 @@
       "expected": "Contador del carrito = 3",
       "obtained": "Contador del carrito = 3",
       "status": "Aprobada",
-      "ms": 151
+      "ms": 117
     },
     {
       "id": "PF-08",
@@ -111,7 +111,7 @@
       "expected": "2 Latte + 1 Croissant = $132.00 (IVA $18.21)",
       "obtained": "Total $132.00, IVA $18.21, subtotal $113.79",
       "status": "Aprobada",
-      "ms": 206
+      "ms": 137
     },
     {
       "id": "PF-09",
@@ -120,7 +120,7 @@
       "expected": "Al sumar 1 Croissant el total pasa a $164.00",
       "obtained": "Total actualizado a $164.00 y revertido",
       "status": "Aprobada",
-      "ms": 81
+      "ms": 90
     },
     {
       "id": "PF-10",
@@ -129,16 +129,16 @@
       "expected": "No permite confirmar sin nombre",
       "obtained": "Mensaje: \"Escribe el nombre de quien recoge (mínimo 2 letras).\"",
       "status": "Aprobada",
-      "ms": 58
+      "ms": 78
     },
     {
       "id": "PF-11",
       "name": "Confirmar pedido",
       "type": "Funcional",
       "expected": "Pedido con folio CT-xxxxxx y carrito vacío",
-      "obtained": "Pedido CT-958945 registrado, estado \"Recibido\"",
+      "obtained": "Pedido CT-663109 registrado, estado \"Recibido\"",
       "status": "Aprobada",
-      "ms": 698
+      "ms": 607
     },
     {
       "id": "PF-12",
@@ -147,7 +147,7 @@
       "expected": "El pedido sigue tras recargar",
       "obtained": "1 pedido conservado después de recargar",
       "status": "Aprobada",
-      "ms": 821
+      "ms": 406
     },
     {
       "id": "SEG-01",
@@ -156,7 +156,7 @@
       "expected": "El texto <img onerror> se muestra como texto",
       "obtained": "No se ejecutó el código; se mostró como texto",
       "status": "Aprobada",
-      "ms": 896
+      "ms": 877
     },
     {
       "id": "PWA-05",
@@ -165,7 +165,7 @@
       "expected": "La app carga desde caché sin red",
       "obtained": "Sin red: 16 productos visibles, indicador \"Sin conexión\"",
       "status": "Aprobada",
-      "ms": 174
+      "ms": 234
     },
     {
       "id": "PWA-06",
@@ -174,7 +174,7 @@
       "expected": "Queda \"Pendiente de envío\" y se envía al reconectar",
       "obtained": "\"Pendiente de envío\" → \"Recibido\"",
       "status": "Aprobada",
-      "ms": 1401
+      "ms": 1315
     },
     {
       "id": "RES-01",
@@ -183,7 +183,7 @@
       "expected": "Sin desbordamiento horizontal en 360, 768 y 1366 px",
       "obtained": "360px: 1 col.; 768px: 2 col.; 1366px: 3 col.",
       "status": "Aprobada",
-      "ms": 781
+      "ms": 859
     },
     {
       "id": "CAL-01",
@@ -201,7 +201,7 @@
       "expected": "Carga, SW activo e instalable en Edge",
       "obtained": "Edg/158.0.4370.33: SW activated, instalable",
       "status": "Aprobada",
-      "ms": 19500
+      "ms": 4744
     }
   ]
 }
