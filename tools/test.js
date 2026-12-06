@@ -82,14 +82,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     return "Service Worker en estado " + state;
   });
 
-  await test("PWA-03", "Precarga del App Shell en Cache Storage", "PWA", "10 recursos en la caché cafetech-v1.0.0", async () => {
+  await test("PWA-03", "Precarga del App Shell en Cache Storage", "PWA", "28 recursos (app shell + 17 fotos) en la caché cafetech-v1.1.0", async () => {
     await sleep(500);
     const info = await page.evaluate(async () => {
       const keys = await caches.keys();
       const c = await caches.open(keys[0]);
       return { name: keys[0], n: (await c.keys()).length };
     });
-    assert(info.n >= 10, "Solo " + info.n + " recursos");
+    assert(info.n >= 28, "Solo " + info.n + " recursos");
     return `Caché "${info.name}" con ${info.n} recursos`;
   });
 
@@ -113,6 +113,18 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const n = await count(".product");
     assert(n === 16, n + " productos");
     return n + " productos mostrados";
+  });
+
+  // Fuerza la carga de todas las fotos del menú y cuenta las que se decodificaron bien
+  const photosOk = () => page.evaluate(async () => {
+    const imgs = [...document.querySelectorAll(".product-img")];
+    const ok = await Promise.all(imgs.map((i) => { i.loading = "eager"; return i.decode().then(() => i.naturalWidth > 0, () => false); }));
+    return ok.filter(Boolean).length;
+  });
+  await test("PF-13", "Fotografías de los productos", "Funcional", "16 fotos cargadas correctamente", async () => {
+    const n = await photosOk();
+    assert(n === 16, n + " fotos cargadas");
+    return n + " de 16 fotos cargadas";
   });
 
   await test("PF-04", "Filtro por categoría", "Funcional", "Categoría Fríos muestra 4 productos", async () => {
@@ -210,8 +222,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await page.reload({ waitUntil: "load" });
     const n = await page.evaluate(() => document.querySelectorAll(".product").length);
     const pill = await text("#net-status");
-    assert(n === 16, "Productos: " + n);
-    return `Sin red: ${n} productos visibles, indicador "${pill}"`;
+    await page.click('.tab[data-go="menu"]');
+    const fotos = await photosOk();
+    assert(n === 16 && fotos === 16, `Productos: ${n}, fotos: ${fotos}`);
+    await page.click('.tab[data-go="home"]');
+    return `Sin red: ${n} productos y ${fotos} fotos visibles, indicador "${pill}"`;
   });
   await page.screenshot({ path: path.join(SHOTS, "05-offline.png") });
 

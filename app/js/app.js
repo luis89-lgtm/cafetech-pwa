@@ -70,7 +70,7 @@
     $("#empty-menu").hidden = list.length > 0;
     $("#product-list").innerHTML = list.map((p) => `
       <article class="product" data-id="${p.id}">
-        <div class="product-emoji" aria-hidden="true">${p.emoji}</div>
+        <img class="product-img" src="${p.img}" alt="${p.name}" width="480" height="360" loading="lazy">
         <div class="product-body">
           <h3>${p.name}</h3>
           <p>${p.desc}</p>
@@ -123,7 +123,7 @@
       const p = product(id);
       return `
       <div class="cart-item" data-id="${id}">
-        <span class="ci-emoji" aria-hidden="true">${p.emoji}</span>
+        <img class="ci-img" src="${p.img}" alt="" width="56" height="42">
         <div class="ci-info"><b>${p.name}</b><small>${money(p.price)} c/u</small></div>
         <div class="qty">
           <button class="btn btn-ghost btn-sm" data-dec="${id}" aria-label="Quitar uno de ${p.name}">−</button>

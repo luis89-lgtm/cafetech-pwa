@@ -3,11 +3,15 @@
  * - Navegación: network-first con respaldo en caché y página offline
  * - Recursos estáticos: cache-first
  */
-const VERSION = "cafetech-v1.0.0";
+const VERSION = "cafetech-v1.1.0";
+const FOTOS = ["c01", "c02", "c03", "c04", "c05", "c06", "f01", "f02", "f03", "f04",
+  "p01", "p02", "p03", "s01", "s02", "s03", "hero"].map((n) => `./img/${n}.jpg`);
 const APP_SHELL = [
   "./",
   "./index.html",
   "./offline.html",
+  "./creditos.html",
+  ...FOTOS,
   "./css/styles.css",
   "./js/data.js",
   "./js/app.js",
