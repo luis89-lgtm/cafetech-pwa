@@ -1,0 +1,39 @@
+{
+  "url": "http://localhost:58605/",
+  "date": "2026-12-06T01:49:02.837Z",
+  "lighthouse": "12.8.2",
+  "runs": {
+    "mobile": {
+      "scores": {
+        "performance": 85,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": "0,8 s",
+        "largest-contentful-paint": "1,2 s",
+        "total-blocking-time": "590 ms",
+        "cumulative-layout-shift": "0",
+        "speed-index": "1,9 s"
+      },
+      "failed": []
+    },
+    "desktop": {
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": "0,3 s",
+        "largest-contentful-paint": "0,3 s",
+        "total-blocking-time": "0 ms",
+        "cumulative-layout-shift": "0",
+        "speed-index": "0,4 s"
+      },
+      "failed": []
+    }
+  }
+}

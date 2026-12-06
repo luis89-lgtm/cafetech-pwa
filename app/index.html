@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CafeTech · Pide tu café sin filas</title>
+  <meta name="description" content="CafeTech: aplicación web progresiva para consultar el menú, armar tu pedido y recogerlo sin hacer fila.">
+  <meta name="theme-color" content="#4b2e1e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CafeTech">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="36" height="36">
+      <div>
+        <h1>CafeTech</h1>
+        <p class="tagline">Café de especialidad · sin filas</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="net-status" class="pill pill-online" role="status" aria-live="polite">En línea</span>
+      <button id="btn-install" class="btn btn-ghost" hidden>Instalar app</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- INICIO -->
+    <section id="view-home" class="view active" aria-labelledby="home-title">
+      <div class="hero">
+        <div>
+          <h2 id="home-title">Tu café listo cuando llegues</h2>
+          <p>Arma tu pedido desde el celular, elige la hora de recogida y pásalo a traer sin hacer fila.</p>
+          <button class="btn btn-light" data-go="menu">Ver menú</button>
+        </div>
+        <div class="hero-cup" aria-hidden="true">☕</div>
+      </div>
+
+      <h2 class="section-title">Promociones de hoy</h2>
+      <div class="promos">
+        <article class="promo"><strong>2×1 en americanos</strong><span>Lunes a viernes de 7:00 a 9:00</span></article>
+        <article class="promo"><strong>Combo estudiante</strong><span>Latte + pan dulce por $65</span></article>
+        <article class="promo"><strong>Tarjeta de lealtad</strong><span>Tu 10.º café es gratis</span></article>
+      </div>
+
+      <h2 class="section-title">Información</h2>
+      <ul class="info">
+        <li><b>Horario:</b> lunes a sábado de 7:00 a 20:00</li>
+        <li><b>Ubicación:</b> planta baja del edificio de laboratorios</li>
+        <li><b>Tiempo de preparación:</b> 10 a 15 minutos</li>
+      </ul>
+    </section>
+
+    <!-- MENÚ -->
+    <section id="view-menu" class="view" aria-labelledby="menu-title">
+      <h2 id="menu-title" class="section-title">Menú</h2>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Buscar en el menú…" aria-label="Buscar producto">
+      </div>
+      <div id="categories" class="chips" role="tablist" aria-label="Categorías"></div>
+      <div id="product-list" class="grid"></div>
+      <p id="empty-menu" class="empty" hidden>No hay productos que coincidan con tu búsqueda.</p>
+    </section>
+
+    <!-- CARRITO -->
+    <section id="view-cart" class="view" aria-labelledby="cart-title">
+      <h2 id="cart-title" class="section-title">Tu pedido</h2>
+      <div id="cart-items"></div>
+      <p id="empty-cart" class="empty">Tu carrito está vacío. Agrega algo del menú.</p>
+      <div id="cart-summary" class="card" hidden>
+        <div class="row"><span>Subtotal (sin IVA)</span><span id="subtotal">$0.00</span></div>
+        <div class="row"><span>IVA (16 %)</span><span id="iva">$0.00</span></div>
+        <div class="row total"><span>Total</span><span id="total">$0.00</span></div>
+
+        <form id="checkout" novalidate>
+          <label>Nombre de quien recoge
+            <input id="f-name" name="name" required minlength="2" maxlength="40" autocomplete="name">
+          </label>
+          <label>Hora de recogida
+            <select id="f-time" name="time" required></select>
+          </label>
+          <label>Forma de pago
+            <select id="f-pay" name="pay" required>
+              <option value="Efectivo en caja">Efectivo en caja</option>
+              <option value="Tarjeta en caja">Tarjeta en caja</option>
+            </select>
+          </label>
+          <label>Notas (opcional)
+            <input id="f-notes" name="notes" maxlength="80" placeholder="Ej. leche deslactosada">
+          </label>
+          <p id="form-error" class="error" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-block">Confirmar pedido</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PEDIDOS -->
+    <section id="view-orders" class="view" aria-labelledby="orders-title">
+      <h2 id="orders-title" class="section-title">Mis pedidos</h2>
+      <div id="orders-list"></div>
+      <p id="empty-orders" class="empty">Aún no has hecho pedidos.</p>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Navegación principal">
+    <button class="tab active" data-go="home"><span aria-hidden="true">🏠</span>Inicio</button>
+    <button class="tab" data-go="menu"><span aria-hidden="true">📋</span>Menú</button>
+    <button class="tab" data-go="cart"><span aria-hidden="true">🛒</span>Carrito <b id="cart-badge" class="badge" hidden>0</b></button>
+    <button class="tab" data-go="orders"><span aria-hidden="true">🧾</span>Pedidos</button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
