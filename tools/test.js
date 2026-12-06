@@ -76,7 +76,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await test("PWA-02", "Registro del Service Worker", "PWA", "SW registrado y en estado activated", async () => {
     const state = await page.evaluate(async () => {
       const reg = await navigator.serviceWorker.ready;
-      return reg.active && reg.active.state;
+      const sw = reg.active;
+      if (sw.state !== "activated") await new Promise((r) => sw.addEventListener("statechange", () => sw.state === "activated" && r()));
+      return sw.state;
     });
     assert(state === "activated", "Estado: " + state);
     return "Service Worker en estado " + state;

@@ -1,21 +1,21 @@
 {
   "url": "https://luis89-lgtm.github.io/cafetech-pwa/",
-  "date": "2026-12-06T02:21:23.494Z",
+  "date": "2026-12-06T02:40:27.896Z",
   "lighthouse": "12.8.2",
   "runs": {
     "mobile": {
       "scores": {
-        "performance": 91,
+        "performance": 94,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": "1,0 s",
+        "first-contentful-paint": "0,9 s",
         "largest-contentful-paint": "1,3 s",
-        "total-blocking-time": "370 ms",
+        "total-blocking-time": "290 ms",
         "cumulative-layout-shift": "0",
-        "speed-index": "2,3 s"
+        "speed-index": "2,1 s"
       },
       "failed": []
     },
@@ -27,11 +27,11 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": "0,5 s",
-        "largest-contentful-paint": "0,5 s",
+        "first-contentful-paint": "0,4 s",
+        "largest-contentful-paint": "0,4 s",
         "total-blocking-time": "0 ms",
         "cumulative-layout-shift": "0",
-        "speed-index": "0,6 s"
+        "speed-index": "0,5 s"
       },
       "failed": []
     }
